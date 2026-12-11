@@ -476,16 +476,6 @@ a {
   margin: 0;
 }
 
-.task-help {
-  display: block;
-  width: auto;
-}
-
-.task-help p {
-  max-width: 28ch;
-  margin: 12px 0 0;
-}
-
 .task-progress {
   display: grid;
   gap: 8px;
@@ -559,4 +549,53 @@ a {
   border: 1px dashed var(--pink-300);
   border-radius: var(--radius-md);
   text-align: center;
+}
+
+.personal-guide h2 {
+  font-size: clamp(26px, 5vw, 42px);
+  line-height: 1.25;
+}
+
+.guide-intro {
+  max-width: 52ch;
+}
+
+.guide-start {
+  margin-block: 8px 32px;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 1.5em;
+  margin-block: 0 24px;
+}
+
+.guide-steps li {
+  padding: 12px 16px;
+  border: 1px solid var(--pink-200);
+  border-radius: var(--radius-sm);
+}
+
+.guide-steps li::marker {
+  font-weight: 700;
+}
+
+.guide-steps h4 {
+  margin: 0 0 4px;
+}
+
+.guide-steps p,
+.guide-note p {
+  margin: 0;
+}
+
+.guide-note {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--yellow-50);
+}
+
+.guide-note h3 {
+  margin-bottom: 8px;
 }

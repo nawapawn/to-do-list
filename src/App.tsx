@@ -1,8 +1,20 @@
+import { useEffect, useState } from "react";
 import "./App.css";
 import TodoInput from "./Component/TodoInput";
 import TodoList from "./Component/TodoList";
+import PersonalGuide from "./Component/PersonalGuide";
 
 function App() {
+  const [showGuide, setShowGuide] = useState(() => window.location.hash === "#guide");
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setShowGuide(window.location.hash === "#guide");
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
   return (
     <div className="app-shell">
       <header className="app-header">
@@ -28,14 +40,16 @@ function App() {
           <h1 className="brand-title">to-do-list</h1>
         </div>
 
-        <details className="toolbar task-help">
-          <summary className="btn btn-ghost">Help</summary>
-          <p>Press Enter to add or save a task. Use Escape to cancel editing. Tasks are saved in this browser.</p>
-        </details>
+        <nav className="toolbar" aria-label="Main navigation">
+          <a className="btn btn-ghost" href={showGuide ? "#tasks" : "#guide"}>
+            {showGuide ? "My Tasks" : "Help"}
+          </a>
+        </nav>
       </header>
 
       <main className="content-grid">
-        <section className="card">
+        {showGuide && <PersonalGuide />}
+        <section className="card" hidden={showGuide}>
           <div className="todo-header">
             <h2>My Tasks</h2>
           </div>
