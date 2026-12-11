@@ -1,0 +1,473 @@
+/* src/index.css */
+:root {
+  --pink-50: #fff1f5;
+  --pink-100: #ffe4ec;
+  --pink-200: #ffc9d8;
+  --pink-300: #ffadc3;
+  --pink-400: #ff91af;
+  --yellow-50: #fff9e6;
+  --yellow-100: #fff3c4;
+  --yellow-200: #ffe78a;
+  --yellow-300: #ffd951;
+  --yellow-400: #ffc61a;
+  --ink-900: #2b2b2b;
+  --ink-700: #505050;
+  --ink-500: #7a7a7a;
+  --white: #ffffff;
+
+  --bg: var(--pink-50);
+  --card: var(--white);
+  --card-accent: var(--pink-100);
+  --accent: var(--yellow-200);
+  --accent-strong: var(--yellow-300);
+  --text: var(--ink-900);
+  --muted: var(--ink-500);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.12);
+
+  font-family: ui-rounded, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 10% 0%, var(--pink-100), transparent 60%),
+              radial-gradient(1000px 700px at 100% 20%, var(--yellow-50), transparent 60%),
+              var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3 {
+  margin: 0 0 16px 0;
+  letter-spacing: 0.3px;
+}
+
+p {
+  margin: 0 0 12px 0;
+  color: var(--ink-700);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* App shell */
+.app-shell {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: clamp(12px, 4vw, 32px);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 80px;
+  background: linear-gradient(180deg, var(--pink-100), var(--white));
+  border: 1px solid var(--pink-200);
+  border-radius: 32px;
+  box-shadow: var(--shadow-md);
+  gap: 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand-mark {
+  width: 100px;
+  height: 100px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08)) drop-shadow(0 -2px 6px rgba(255, 255, 255, 0.8));
+}
+
+.brand-title {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  margin-left: auto;
+  gap: 20px;
+}
+
+/* Buttons */
+.btn,
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 56px; /* ขนาดเท่ากับ input */
+  padding: 0 24px;
+  font-size: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--pink-200);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 250ms ease, background 200ms ease, filter 200ms ease;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--yellow-200), var(--yellow-100));
+  border-color: var(--yellow-200);
+}
+
+.btn-ghost {
+  background: linear-gradient(180deg, var(--white), var(--pink-50));
+}
+
+.btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+.btn:disabled:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  filter: grayscale(0.2);
+}
+
+/* Content Grid */
+.content-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--pink-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40px;
+}
+
+/* Todo Header */
+.todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+/* Input row */
+.input-row {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0 24px;
+  font-size: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--white), var(--pink-50));
+  border: 1px solid var(--pink-200);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--yellow-300);
+  box-shadow: 0 0 0 6px rgba(255, 217, 81, 0.25);
+}
+
+/* Todo List */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 36px; /* เพิ่มช่องว่างระหว่างแต่ละรายการ */
+}
+
+/* Todo item */
+.todo-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; /* ทำให้ icon vertical center */
+  gap: 24px;
+  padding: 28px 36px;
+  border: 1px solid var(--pink-200);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--white), var(--pink-50));
+}
+
+.todo-text {
+  overflow-wrap: anywhere;
+  color: var(--ink-900);
+  font-size: 20px;
+}
+
+.todo-text.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Checkbox */
+.checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--pink-300);
+  background: var(--white);
+  position: relative;
+}
+
+.checkbox:checked {
+  background: var(--yellow-300);
+  border-color: var(--yellow-300);
+}
+
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  inset: 4px 6px 6px 4px;
+  border: 3px solid var(--ink-900);
+  border-left: 0;
+  border-top: 0;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Menu buttons */
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.icon-btn {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pink-200);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 250ms ease, background 200ms ease, filter 200ms ease;
+}
+
+.icon-btn:hover {
+  background: var(--pink-50);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.icon-btn:active {
+  transform: translateY(0);
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.icon-btn:hover svg {
+  transform: scale(1.15);
+  filter: brightness(1.15);
+}
+
+.icon-btn.edit svg {
+  fill: var(--ink-900);
+}
+
+/* Delete button */
+.icon-btn.delete {
+  justify-self: end; /* ดันไปขวาสุด */
+  align-self: center; /* แนวตั้งตรงกลาง */
+  padding: 12px; /* ปรับ padding ให้ขนาดเล็กลง ไม่ใหญ่มาก */
+}
+
+/* Input wrapper spacing */
+.todo-input-wrapper {
+  width: 100%;
+  margin-bottom: 36px; /* เพิ่มระยะห่างจาก input ถึงรายการ */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .app-header {
+    padding: 40px 60px;
+    gap: 32px;
+  }
+
+  .brand-mark {
+    width: 80px;
+    height: 80px;
+  }
+
+  .brand-title {
+    font-size: 32px;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    min-height: 50px;
+    font-size: 18px;
+    padding: 0 20px;
+  }
+
+  .input {
+    height: 50px;
+    font-size: 16px;
+  }
+
+  .todo-item {
+    padding: 20px 28px;
+    gap: 16px;
+  }
+
+  .todo-text {
+    font-size: 18px;
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  .icon-btn {
+    padding: 12px;
+  }
+
+  .icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: clamp(16px, 4vw, 32px);
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-title {
+    font-size: clamp(22px, 5vw, 28px);
+  }
+
+  .brand-mark {
+    width: clamp(36px, 10vw, 60px);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .toolbar .btn {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+
+  .content-grid {
+    margin-top: 20px;
+  }
+
+  .card {
+    padding: clamp(12px, 4vw, 28px);
+  }
+
+  .todo-header,
+  .todo-input-wrapper {
+    margin-bottom: 16px;
+  }
+
+  .todo-header h2 {
+    margin-bottom: 0;
+  }
+
+  .input-row,
+  .todo-list {
+    gap: 12px;
+  }
+
+  .input {
+    padding-inline: 12px;
+  }
+
+  .todo-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .menu {
+    gap: 8px;
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .input-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .input-row .input {
+    flex: none;
+  }
+
+  .todo-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .todo-item .menu {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
