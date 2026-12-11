@@ -39,7 +39,7 @@ export const useTodoStore = create<TodoState>()(
       updateTask: (index, text) =>
         set((state) => ({
           tasks: state.tasks.map((t, i) =>
-            i === index ? { ...t, text: text.trim() } : t
+            i === index && text.trim() ? { ...t, text: text.trim() } : t
           ),
         })),
     }),

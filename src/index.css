@@ -471,3 +471,92 @@ a {
     justify-self: end;
   }
 }
+
+.brand-title {
+  margin: 0;
+}
+
+.task-help {
+  display: block;
+  width: auto;
+}
+
+.task-help p {
+  max-width: 28ch;
+  margin: 12px 0 0;
+}
+
+.task-progress {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--ink-700);
+  font-size: 14px;
+}
+
+.task-progress progress {
+  width: 100%;
+  height: 12px;
+  appearance: none;
+}
+
+.task-progress progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--pink-100);
+}
+
+.task-progress progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--yellow-300);
+}
+
+.task-progress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--yellow-300);
+}
+
+.task-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.task-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--pink-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter-btn[aria-pressed="true"] {
+  border-color: var(--yellow-300);
+  background: var(--yellow-100);
+  font-weight: 700;
+}
+
+.task-search {
+  flex: 1 1 200px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.task-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--pink-300);
+  border-radius: var(--radius-md);
+  text-align: center;
+}

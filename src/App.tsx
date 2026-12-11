@@ -25,28 +25,13 @@ function App() {
              14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 
              6.86-8.55 11.54L12 21.35z"/>
           </svg>
-          <div className="brand-title">to-do-list</div>
+          <h1 className="brand-title">to-do-list</h1>
         </div>
 
-        <div className="toolbar">
-          <button className="btn btn-ghost" aria-label="Help">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              width="16"
-              height="16"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M9.09 9a3 3 0 1 1 5.82 1c0 2-3 2-3 4" />
-              <line x1="12" y1="17" x2="12" y2="17" />
-            </svg>
-            Help
-          </button>
-        </div>
+        <details className="toolbar task-help">
+          <summary className="btn btn-ghost">Help</summary>
+          <p>Press Enter to add or save a task. Use Escape to cancel editing. Tasks are saved in this browser.</p>
+        </details>
       </header>
 
       <main className="content-grid">
